@@ -4,24 +4,151 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>小瓦特 · 亲子互动卡片</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5f7;color:#1d1d1f;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-header{display:flex;align-items:center;justify-content:center;gap:9px;padding:16px;background:white;border-bottom:1px solid #0001}
-header img{display:block}main{max-width:980px;margin:0 auto;text-align:center;padding:clamp(38px,8vh,86px) 24px 28px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.2;letter-spacing:-.035em;margin:0 0 18px}p{font-size:clamp(16px,2vw,19px);color:#55555b;margin:0 auto 26px;text-wrap:balance}
-a{color:inherit;text-decoration:none}.start{display:inline-block;color:white;background:#0066cc;border-radius:40px;padding:13px 31px;font-weight:600}
-h2{font-size:18px;text-align:left;margin:50px 0 16px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-section a{background:white;border-radius:19px;overflow:hidden;text-align:left;font-weight:600}section img{display:block;aspect-ratio:4/3;width:100%;object-fit:cover}
-span{display:block;padding:15px 20px}span:after{content:'›';color:#06c;float:right;font:25px/1 sans-serif}a:focus-visible{outline:3px solid #0071e3;outline-offset:4px}
-small{display:block;color:#65656a;margin:28px auto 0;font-size:13px}a:hover{filter:brightness(.965)}
-@media(max-width:620px){section{grid-template-columns:1fr;gap:12px}section a{display:flex;align-items:center}section img{width:33%}span{flex:1;padding:12px}main{padding:34px 17px}h2{margin-top:30px}}
+*{box-sizing:border-box}
+:root{--blue:#056bd6;--ink:#192e46;--dim:#596b7e;--line:#e4e9ef;--gap:clamp(16px,2vw,26px);--bar:74px;color:var(--ink);background:#f9fafc;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+body,h1,h2,h3,p,figure{margin:0}
+[hidden]{display:none!important}
+a,button,input,textarea{color:inherit;font:inherit}
+button,a{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;padding:0;background:none;cursor:pointer;font-weight:600;text-decoration:none;transition:background-color .18s,color .18s,box-shadow .18s,transform .18s}
+button:disabled{cursor:wait;opacity:.6}
+button:active:not(:disabled),a:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #1988f2;outline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(90%,1220px);margin:auto}
+.row,nav,footer{display:flex;align-items:center;gap:12px}
+.push{margin-left:auto}
+header{background:#fff;box-shadow:0 1px 0 #1530480c}
+header .row{height:var(--bar);gap:7px}
+#brand{width:38px}
+#word{width:83px}
+header strong{border-left:1px solid #d8e0e8;margin-left:10px;padding-left:17px;font-size:17px;letter-spacing:.03em;line-height:1.3}
+header nav{gap:24px}
+header button,header a{min-height:42px;font-size:14px}
+.main,.soft{padding:0 21px;border-radius:50px;min-height:44px;white-space:nowrap}
+.main{background:linear-gradient(155deg,#1188f5,#0463cd);box-shadow:0 4px 9px #0463cd21,inset 0 1px #ffffff42;color:white}
+.soft{color:#145eb2;background:#ebf4ff}
+main.wrap{padding:var(--gap) 0 32px}
+.hero{background:#fff4e1 url("meadow.webp") right center/cover no-repeat;border-radius:30px;min-height:clamp(352px,30vw,410px);padding:36px 4.6%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-shadow:inset 0 0 0 1px #7448200a}
+.intro h1{font-size:clamp(32px,3.55vw,50px);line-height:1.28;letter-spacing:-.035em;color:#142e44}
+.intro em{font-style:normal;position:relative;white-space:nowrap;z-index:0}
+.intro em svg{position:absolute;bottom:-.13em;left:-4%;width:108%;height:.35em;stroke:none;fill:#ffca49;z-index:-1}
+.intro p{font-size:clamp(15px,1.3vw,18px);margin-top:14px;color:#40586a}
+.inspire{margin:clamp(28px,4.3vh,46px) 0 20px;gap:10px}
+.inspire svg{color:#e69118;fill:#ffe196;width:25px;height:25px}
+.inspire h2{font-size:22px;letter-spacing:.01em}
+.inspire small{color:var(--dim);font-size:14px;margin-left:5px}
+#ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+#ideas>*{display:block;position:relative;min-width:0;text-align:left;background:white;border-radius:21px;box-shadow:0 6px 18px #20334a09,0 0 0 1px #20334a09;overflow:hidden}
+.cover{display:block;overflow:hidden;background:#f1f5f4}
+.cover img{display:block;width:100%;object-fit:cover;aspect-ratio:1.92;object-position:50% 65%;transition:transform .32s ease}
+#ideas>*:nth-child(3) img{object-position:50% 59%}
+.caption{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;padding:15px 56px 17px 20px;gap:2px;font-size:18px}
+.caption small{font-size:14px;font-weight:400;color:var(--dim)}
+.caption svg{position:absolute;right:18px;top:calc(50% - 17px);border-radius:50%;background:#f0f6fd;color:var(--blue);width:34px;height:34px;padding:7px}
+.note{display:flex;justify-content:center;align-items:flex-start;gap:6px;color:#5e6b7d;margin:24px auto 0;font-size:13px;line-height:1.65}
+.note svg{width:16px;height:16px;margin-top:3px}
+@media(hover:hover){
+  header :is(a,button):hover:not(.main),#preview:hover,#attach:hover{color:var(--blue)}
+  .main:hover:not(:disabled){background:#005dc8;box-shadow:0 4px 12px #0463cd34}
+  .soft:hover{background:#daedff}
+  #ideas>*:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 12px 26px #193d6614}
+  #ideas>*:hover img{transform:scale(1.035)}
+  #ideas>*:hover .caption svg{background:var(--blue);color:white}
+}
+@media(max-width:1100px){
+  .wrap{width:94%}
+  .hero{background-size:auto 100%;background-position:82% center;padding-left:3.6%}
+  .caption{padding:13px 42px 15px 15px;font-size:17px}
+  .caption small{font-size:13px}.caption svg{right:10px;width:29px;height:29px;top:calc(50% - 15px)}
+}
+@media(max-width:900px){
+  :root{--bar:64px}
+  .hero{background-position:76% center;min-height:310px;padding-block:25px}
+  .intro h1{font-size:29px}
+  .intro p{font-size:14px}
+  .caption{font-size:16px;padding-right:12px}
+  .caption svg{display:none}
+  .cover img{aspect-ratio:1.5}
+}
+@media(max-width:740px){
+  .wrap{width:calc(100% - 32px)}
+  header strong{display:none}
+  header nav{gap:16px}
+  #brand{width:31px}#word{width:68px}
+  header .main{min-height:37px;padding:0 14px;gap:4px}
+  header svg{width:17px;height:17px}
+  .hero{border-radius:23px;min-height:0;justify-content:flex-start;padding:0;background-position:79% 0;background-size:auto clamp(185px,47vw,270px);background-color:transparent;box-shadow:none}
+  .intro{padding:0 0 3% 5%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:clamp(185px,47vw,270px);width:100%}
+  .intro h1{font-size:clamp(24px,5.9vw,34px);max-width:6em;line-height:1.34}
+  .intro p{display:none}
+  .inspire{margin:26px 0 13px;gap:6px}.inspire h2{font-size:19px}.inspire svg{width:21px;height:21px}.inspire small{font-size:13px}
+  #ideas{grid-template-columns:1fr;gap:13px}
+  #ideas>*{display:flex;border-radius:16px;align-items:stretch;gap:0}
+  .cover{width:32%;max-width:150px;flex:none}
+  .cover img{height:100%;aspect-ratio:1.35}
+  .caption{flex:1;min-width:0;padding:10px 35px 10px 14px}
+  .caption svg{display:block;right:8px;width:26px;height:26px;padding:5px;top:calc(50% - 13px)}
+  .note{margin:18px auto 0;justify-content:flex-start;font-size:12px}
+}
+@media(max-width:450px){
+  :root{--bar:60px}
+  .wrap{width:calc(100% - 26px)}
+  .hero{background-position:73% 0}
+  .intro h1{font-size:clamp(21px,5.8vw,26px)}
+  .caption{padding-left:11px;font-size:15px}.caption small{font-size:12px}
+  header nav{gap:12px}header button,header a{font-size:13px;gap:5px}
+}
+@media(max-width:370px){
+  #word{width:57px}header nav{gap:10px}header .main{padding:0 10px}
+  #mine svg,.caption svg{display:none}.caption{padding-right:5px}
+  .hero{background-position:71% 0}.intro h1{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tagline{display:none}
+.start{margin-top:30px;min-height:52px;padding-inline:29px;font-size:17px;gap:14px}
+@media(max-width:740px){
+  .hero{position:relative;overflow:hidden}
+  .tagline{display:block;color:var(--dim);font-size:14px;margin-top:13px;line-height:1.7;text-wrap:pretty}
+  .intro{padding-bottom:68px}
+  .intro h1{max-width:4.25em}
+  .start{position:absolute;bottom:19%;left:5%;font-size:14px;min-height:39px;padding:0 15px;gap:7px}
+  .start svg{width:16px}
+}
 </style></head>
-<body><header><img src="brand.png" width="38" alt=""><img src="word.png" width="84" alt="小瓦特"></header>
-<main><h1>亲子互动卡片</h1><p>和小瓦特一起编个四格故事，看看画面动起来，再发到展示机上体验。</p>
-<a class="start" href="http://49.233.199.44:8000/family/">开始创作</a>
-<h2>也可以从一个灵感开始</h2>
-<section aria-label="选择故事灵感">
-<a href="http://49.233.199.44:8000/family/#idea-1"><img src="1.jpg" alt=""><span>雨后的小蜗牛</span></a>
-<a href="http://49.233.199.44:8000/family/#idea-2"><img src="2.jpg" alt=""><span>谁的橡果篮？</span></a>
-<a href="http://49.233.199.44:8000/family/#idea-3"><img src="3.jpg" alt=""><span>一起找彩虹</span></a>
-</section><small>创作页使用 HTTP，请只用虚构素材。预览后点击确认，即可发送到小瓦特。</small>
-</main></body></html>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M10 5c1 6 2 7 8 8-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-2 8-8ZM19 2v6M16 5h6M19 18v4M17 20h4"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="17" rx="4"/><path d="M10 17h4"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m0 6 6-6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/></symbol>
+</svg>
+<header>
+  <div class="wrap row">
+    <img id="brand" alt="" src="brand.png">
+    <img id="word" alt="小瓦特" src="word.png">
+    <strong>亲子互动卡片</strong>
+    <nav class="push"><a href="http://49.233.199.44:8000/family/#library"><svg aria-hidden="true"><use href="#book"/></svg>我的故事</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="intro">
+        <h1>把想象，<wbr><em>画成故事<svg viewBox="0 0 160 14" preserveAspectRatio="none" aria-hidden="true"><path d="M1 9Q68 -6 154 5Q166 9 154 10Q78 6 6 14Q-2 14 1 9"/></svg></em></h1>
+        <p>和小瓦特一起编个四格动画故事，发到设备上一起玩。</p>
+      </div>
+    <a class="start main" href="http://49.233.199.44:8000/family/#new">开始创作<svg aria-hidden="true"><use href="#next"/></svg></a>
+  </section>
+  <p class="tagline">和小瓦特一起编个四格动画故事，发到设备上一起玩。</p>
+  <div class="row inspire"><svg aria-hidden="true"><use href="#spark"/></svg><h2>故事灵感</h2><small>选一个开头，接着往下编</small></div>
+  <section id="ideas" aria-label="选择故事灵感">
+<a href="http://49.233.199.44:8000/family/#idea-1"><span class="cover"><img src="1.jpg" alt=""></span><span class="caption">雨后的小蜗牛<small>观察雨后的小生命</small><svg aria-hidden="true"><use href="#next"/></svg></span></a>
+<a href="http://49.233.199.44:8000/family/#idea-2"><span class="cover"><img src="2.jpg" alt=""></span><span class="caption">谁的橡果篮？<small>帮小狗一起寻找失主</small><svg aria-hidden="true"><use href="#next"/></svg></span></a>
+<a href="http://49.233.199.44:8000/family/#idea-3"><span class="cover"><img src="3.jpg" alt=""></span><span class="caption">一起找彩虹<small>发现天空里的小秘密</small><svg aria-hidden="true"><use href="#next"/></svg></span></a>
+</section>
+  <small class="note"><svg aria-hidden="true"><use href="#info"/></svg>创作页使用未加密的 HTTP 连接，请只用虚构素材。对话和制卡会使用收费模型。</small>
+</main>
+</body>
+</html>
